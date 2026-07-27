@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Predictor & Intelligence Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for interactive charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-house-chimney-window logo-icon"></i>
+                <h2>House Prediction</h2>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="landing.html" class="nav-item nav-link-landing" style="text-decoration:none; display:flex; align-items:center; gap:0.75rem;">
+                    <i class="fa-solid fa-house"></i> <span>Landing Page</span>
+                </a>
+                <button class="nav-item active" data-tab="valuation-tab">
+                    <i class="fa-solid fa-calculator"></i> <span>Valuation Hub</span>
+                </button>
+                <button class="nav-item" data-tab="comparison-tab">
+                    <i class="fa-solid fa-compress"></i> <span>Comparisons & Recs</span>
+                </button>
+                <button class="nav-item" data-tab="location-tab">
+                    <i class="fa-solid fa-map-location-dot"></i> <span>Location & Safety</span>
+                </button>
+                <button class="nav-item" data-tab="investment-tab">
+                    <i class="fa-solid fa-chart-line"></i> <span>Trends & Forecasts</span>
+                </button>
+                <button class="nav-item" data-tab="financial-tab">
+                    <i class="fa-solid fa-money-bill-trend-up"></i> <span>Financial Suite</span>
+                </button>
+                <button class="nav-item" data-tab="rental-tab">
+                    <i class="fa-solid fa-house-laptop"></i> <span>Rental Yields</span>
+                </button>
+                <button class="nav-item" data-tab="green-tab">
+                    <i class="fa-solid fa-leaf"></i> <span>Green & Renovator</span>
+                </button>
+                <button class="nav-item" data-tab="chatbot-tab">
+                    <i class="fa-solid fa-robot"></i> <span>AI Chatbot Advisor</span>
+                </button>
+                <button class="nav-item" data-tab="portfolio-tab">
+                    <i class="fa-solid fa-briefcase"></i> <span>My Portfolio</span>
+                </button>
+            </nav>
+            
+
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- HEADER BAR -->
+            <header class="top-bar">
+                <div class="current-page-title">
+                    <h1 id="page-title">Valuation Hub</h1>
+                </div>
+                <div class="selected-property-pill hidden" id="selected-property-badge">
+                    <i class="fa-solid fa-circle-check"></i> <span id="badge-details">Electronic City - 1200 sqft</span>
+                </div>
+            </header>
+
+            <!-- TAB 1: VALUATION HUB -->
+            <section class="tab-content" id="valuation-tab">
+                <div class="dashboard-grid">
+                    <!-- Form -->
+                    <div class="card form-card">
+                        <div class="card-header">
+                            <h2>Property Details</h2>
+                            <p>Estimate the market value of your house</p>
+                        </div>
+                        <form id="prediction-form" class="prediction-form">
+                            <div class="form-group">
+                                <label for="location"><i class="fa-solid fa-location-dot"></i> Neighborhood / Location</label>
+                                <div class="select-wrapper">
+                                    <input type="text" id="location-search" placeholder="Type to search location..." autocomplete="off">
+                                    <select id="location" name="location" required>
+                                        <option value="" disabled selected>Select location</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="label-with-val">
+                                    <label for="total_sqft"><i class="fa-solid fa-ruler-combined"></i> Total Area (Sq. Ft.)</label>
+                                    <span id="sqft-val">1200 sqft</span>
+                                </div>
+                                <input type="range" id="total_sqft_slider" min="300" max="6000" step="50" value="1200" class="slider">
+                                <input type="number" id="total_sqft" name="total_sqft" min="300" max="25000" value="1200" required class="num-input">
+                            </div>
+                            <div class="two-columns">
+                                <div class="form-group">
+                                    <label><i class="fa-solid fa-bed"></i> Bedrooms (BHK)</label>
+                                    <select id="bhk" class="select-styled" required>
+                                        <option value="1">1 BHK</option>
+                                        <option value="2" selected>2 BHK</option>
+                                        <option value="3">3 BHK</option>
+                                        <option value="4">4 BHK</option>
+                                        <option value="5">5+ BHK</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fa-solid fa-bath"></i> Bathrooms</label>
+                                    <select id="bath" class="select-styled" required>
+                                        <option value="1">1 Bath</option>
+                                        <option value="2" selected>2 Bath</option>
+                                        <option value="3">3 Bath</option>
+                                        <option value="4">4 Bath</option>
+                                        <option value="5">5+ Bath</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="two-columns">
+                                <div class="form-group">
+                                    <label for="construction_age"><i class="fa-solid fa-calendar-day"></i> House Age (Years)</label>
+                                    <input type="number" id="construction_age" value="5" min="0" max="80" class="num-input">
+                                </div>
+                                <div class="form-group check-group">
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" id="has_solar">
+                                        <span class="checkmark"></span>
+                                        <i class="fa-solid fa-solar-panel"></i> Solar Panels Installed
+                                    </label>
+                                </div>
+                            </div>
+                            <button type="submit" id="predict-btn" class="btn btn-primary">
+                                <span>Calculate Valuation</span> <i class="fa-solid fa-arrow-trend-up"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Valuation Outputs -->
+                    <div class="valuation-results-panel">
+                        <!-- Valuation Result Card -->
+                        <div class="card result-card" id="result-card">
+                            <div class="result-placeholder" id="result-placeholder">
+                                <i class="fa-solid fa-calculator calculator-icon"></i>
+                                <h3>Calculate Valuation</h3>
+                                <p>Fill in parameters and calculate to view full AI property insights.</p>
+                            </div>
+                            <div class="result-content hidden" id="result-content">
+                                <p class="result-tag">Estimated Valuation</p>
+                                <div class="price-container">
+                                    <span class="currency">₹</span>
+                                    <span class="price" id="price-lakhs">0.0</span>
+                                    <span class="unit">Lakhs</span>
+                                </div>
+                                <div class="price-breakdown">
+                                    <div class="breakdown-item">
+                                        <span class="lbl">Crore INR</span>
+                                        <span class="val" id="price-crores">₹0.00 Cr</span>
+                                    </div>
+                                    <div class="breakdown-item">
+                                        <span class="lbl">USD Equivalent</span>
+                                        <span class="val" id="price-usd">$0.00</span>
+                                    </div>
+                                </div>
+                                <div class="card-actions">
+                                    <button class="btn btn-secondary btn-sm" id="save-portfolio-btn"><i class="fa-solid fa-bookmark"></i> Save Property</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SHAP Explainable AI Card -->
+                        <div class="card shap-card hidden" id="shap-card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-circle-info"></i> AI Valuation Breakdown</h3>
+                                <p>Explainable AI (XAI) showing feature contributions to the final price</p>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="shapChart"></canvas>
+                            </div>
+                            <div class="explain-nlg" id="shap-explain-text">
+                                <!-- Generated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: COMPARISONS & RECS -->
+            <section class="tab-content hidden" id="comparison-tab">
+                <div class="dashboard-grid-1-2">
+                    <!-- Filter Control panel -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Property Filters</h3>
+                            <p>Filter properties in our database</p>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-location-dot"></i> Filter by Location</label>
+                            <input type="text" id="filter-location" class="num-input" placeholder="e.g. Electronic City" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-bed"></i> Filter by Bedrooms (BHK)</label>
+                            <select id="filter-bhk" class="select-styled">
+                                <option value="" selected>Any BHK</option>
+                                <option value="1">1 BHK</option>
+                                <option value="2">2 BHK</option>
+                                <option value="3">3 BHK</option>
+                                <option value="4">4 BHK</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-indian-rupee-sign"></i> Max Budget (Lakhs)</label>
+                            <input type="number" id="filter-budget" class="num-input" placeholder="e.g. 150">
+                        </div>
+                        <button class="btn btn-primary" id="apply-filter-btn">Apply Database Filter</button>
+                    </div>
+
+                    <!-- Comparison Table & Recommendations -->
+                    <div class="card-stack">
+                        <!-- Comparisons -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-compress"></i> Property Comparison</h3>
+                                <p>Top 5 matching houses in the same neighborhood</p>
+                            </div>
+                            <div class="table-container">
+                                <table class="luxury-table" id="comparison-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Location</th>
+                                            <th>Area (sqft)</th>
+                                            <th>BHK</th>
+                                            <th>Bath</th>
+                                            <th>Market Value</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="5" class="table-placeholder">No property predicted yet or no matching results found.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Recommendations -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-wand-magic-sparkles"></i> AI Similar House Recommendations</h3>
+                                <p>Properties matched using K-Nearest Neighbors (KNN) similarity scoring</p>
+                            </div>
+                            <div class="recs-grid" id="recommendations-container">
+                                <div class="rec-placeholder">No property predicted yet. Run valuation to get recommendations.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: LOCATION & SAFETY -->
+            <section class="tab-content hidden" id="location-tab">
+                <div class="dashboard-grid">
+                    <!-- Map locator -->
+                    <div class="card map-card-large">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-map-location-dot"></i> Interactive Bangalore Map</h3>
+                            <p>Click locations to pan or view neighborhood details</p>
+                        </div>
+                        <div id="location-map" class="map-large"></div>
+                    </div>
+
+                    <!-- Amenities and safety stats -->
+                    <div class="card-stack">
+                        <!-- Location Intelligence -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-compass"></i> Location Intelligence Score</h3>
+                                <p>Facility density score within 2km radius</p>
+                            </div>
+                            <div class="radial-progress-grid">
+                                <div class="radial-score-box">
+                                    <span class="score-num" id="schools-score">85</span>
+                                    <span class="score-label">Schools & Education</span>
+                                </div>
+                                <div class="radial-score-box">
+                                    <span class="score-num" id="health-score">78</span>
+                                    <span class="score-label">Hospitals & Medical</span>
+                                </div>
+                                <div class="radial-score-box">
+                                    <span class="score-num" id="metro-score">62</span>
+                                    <span class="score-label">Metro & Transport</span>
+                                </div>
+                                <div class="radial-score-box">
+                                    <span class="score-num" id="overall-loc-score">75</span>
+                                    <span class="score-label">Overall Location Score</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Crime & Safety Rating -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-shield-halved"></i> Safety & Crime Rating</h3>
+                                <p>Safety score computed based on neighborhood indicators</p>
+                            </div>
+                            <div class="safety-dashboard">
+                                <div class="safety-indicator-box">
+                                    <div class="safety-meter-wrapper">
+                                        <div class="safety-level-label">Safety Index</div>
+                                        <div class="safety-value" id="safety-index-lbl">Excellent</div>
+                                    </div>
+                                    <div class="safety-score-large" id="safety-score-num">88/100</div>
+                                </div>
+                                <div class="safety-bullets">
+                                    <div class="bullet-item"><i class="fa-solid fa-circle-check text-gold"></i> Low violent crime incident rates</div>
+                                    <div class="bullet-item"><i class="fa-solid fa-circle-check text-gold"></i> 24/7 CCTV street monitoring active</div>
+                                    <div class="bullet-item"><i class="fa-solid fa-circle-check text-gold"></i> High police patrol frequency</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: TRENDS & FORECASTS -->
+            <section class="tab-content hidden" id="investment-tab">
+                <div class="dashboard-grid">
+                    <!-- Line Charts -->
+                    <div class="card chart-card-large">
+                        <div class="card-header">
+                            <h3>Price Trend & Future Forecast (Rs./Sqft)</h3>
+                            <p>Historical values (2021-2026) and future projections (1, 3, 5 years)</p>
+                        </div>
+                        <div class="chart-container-large">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Investment Score Card -->
+                    <div class="card-stack">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-piggy-bank"></i> Investment Score</h3>
+                                <p>Suitability for capital growth and appreciation</p>
+                            </div>
+                            <div class="investment-score-box">
+                                <div class="score-large" id="inv-score-num">82%</div>
+                                <div class="investment-status" id="inv-status-lbl">Highly Recommended</div>
+                                <div class="investment-formula">
+                                    <small>Score = (Location + Growth + Demand + Appreciation) / 4</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-hourglass-half"></i> Valuation Forecasts</h3>
+                                <p>Estimated price escalation for the current property</p>
+                            </div>
+                            <div class="forecasts-list">
+                                <div class="forecast-row">
+                                    <span class="horizon">1 Year (2027)</span>
+                                    <span class="price-val text-gold" id="forecast-1y">₹0.0 Lakhs</span>
+                                </div>
+                                <div class="forecast-row">
+                                    <span class="horizon">3 Years (2029)</span>
+                                    <span class="price-val text-gold" id="forecast-3y">₹0.0 Lakhs</span>
+                                </div>
+                                <div class="forecast-row">
+                                    <span class="horizon">5 Years (2031)</span>
+                                    <span class="price-val text-gold" id="forecast-5y">₹0.0 Lakhs</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: FINANCIAL SUITE -->
+            <section class="tab-content hidden" id="financial-tab">
+                <div class="dashboard-grid-3-cols">
+                    <!-- EMI Calculator -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-calculator"></i> EMI Calculator</h3>
+                            <p>Calculate your monthly home loan repayments</p>
+                        </div>
+                        <form id="emi-form">
+                            <div class="form-group">
+                                <label for="loan-amount">Loan Amount (Lakhs)</label>
+                                <input type="number" id="loan-amount" class="num-input" value="60" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="interest-rate">Interest Rate (% p.a.)</label>
+                                <input type="number" id="interest-rate" class="num-input" value="8.5" step="0.1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tenure">Tenure (Years)</label>
+                                <input type="number" id="tenure" class="num-input" value="20" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Calculate EMI</button>
+                        </form>
+                        <div class="calculator-result hidden" id="emi-result-box">
+                            <div class="res-label">Monthly EMI</div>
+                            <div class="res-value text-gold" id="monthly-emi-val">₹0.00</div>
+                        </div>
+                    </div>
+
+                    <!-- Loan Eligibility -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-building-columns"></i> Loan Eligibility Checker</h3>
+                            <p>Estimate loan size based on your income</p>
+                        </div>
+                        <form id="eligibility-form">
+                            <div class="form-group">
+                                <label for="monthly-salary">Monthly Income (INR)</label>
+                                <input type="number" id="monthly-salary" class="num-input" value="120000" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="existing-emis">Existing EMIs (INR)</label>
+                                <input type="number" id="existing-emis" class="num-input" value="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="credit-score">Credit Score (300-900)</label>
+                                <input type="number" id="credit-score" class="num-input" value="750" min="300" max="900" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Check Eligibility</button>
+                        </form>
+                        <div class="calculator-result hidden" id="eligibility-result-box">
+                            <div class="res-label">Eligible Loan Amount</div>
+                            <div class="res-value text-gold" id="eligible-loan-val">₹0.00 Lakhs</div>
+                            <div class="res-status" id="loan-elig-status">Eligible</div>
+                        </div>
+                    </div>
+
+                    <!-- Affordability Score -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-house-circle-check"></i> Affordability Score</h3>
+                            <p>Will this property strain your budget?</p>
+                        </div>
+                        <div class="affordability-card-content">
+                            <div class="afford-score-box">
+                                <span class="score-large" id="afford-score-num">-</span>
+                                <span class="score-label" id="afford-label">Valuation Pending</span>
+                            </div>
+                            <div class="afford-breakdown" id="afford-breakdown-details">
+                                <p class="text-secondary small">Runs affordability calculations based on predicted property price, your salary and loan limits.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: RENTAL YIELDS -->
+            <section class="tab-content hidden" id="rental-tab">
+                <div class="dashboard-grid">
+                    <!-- Summary Yield Box -->
+                    <div class="card metric-summary-card">
+                        <div class="card-header">
+                            <h3>Rental Summary</h3>
+                            <p>Estimated returns based on local neighborhood statistics</p>
+                        </div>
+                        <div class="stats-list">
+                            <div class="stat-row">
+                                <span class="stat-lbl">Estimated Rent:</span>
+                                <span class="stat-val highlight" id="rental-rent-val">₹0 / month</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-lbl">Annual Rental Yield:</span>
+                                <span class="stat-val highlight" id="rental-yield-val">0.00%</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-lbl">Appreciation Forecast:</span>
+                                <span class="stat-val" id="rental-apprec-val">7.5% p.a.</span>
+                            </div>
+                        </div>
+                        <div class="metrics-desc">
+                            <p>Bangalore's average rental yield typically hovers between 2.8% and 3.5% for high-rise apartments, with IT corridors like Outer Ring Road and Whitefield commanding higher rates.</p>
+                        </div>
+                    </div>
+
+                    <!-- Yield Calculator explanation -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Rental Yield Breakdown</h3>
+                            <p>Formula: (Annual Rent / Purchase Price) x 100</p>
+                        </div>
+                        <div class="yield-math">
+                            <div class="yield-math-row">
+                                <span class="math-lbl">Monthly Rent Estimate:</span>
+                                <span class="math-val" id="yield-monthly-lbl">₹0</span>
+                            </div>
+                            <div class="yield-math-row">
+                                <span class="math-lbl">Annual Rent Total:</span>
+                                <span class="math-val" id="yield-annual-lbl">₹0</span>
+                            </div>
+                            <div class="yield-math-row border-top">
+                                <span class="math-lbl">Estimated Purchase Price:</span>
+                                <span class="math-val" id="yield-price-lbl">₹0.0 Lakhs</span>
+                            </div>
+                            <div class="yield-math-row result-row">
+                                <span class="math-lbl">Rental Yield %:</span>
+                                <span class="math-val text-gold" id="yield-result-lbl">0.00%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 7: GREEN & RENOVATOR -->
+            <section class="tab-content hidden" id="green-tab">
+                <div class="dashboard-grid">
+                    <!-- Carbon Score -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-leaf"></i> Carbon Footprint & Energy Score</h3>
+                            <p>Environmental footprint calculation</p>
+                        </div>
+                        <div class="green-dashboard">
+                            <div class="green-gauge">
+                                <div class="efficiency-grade" id="energy-grade-val">-</div>
+                                <div class="efficiency-label" id="efficiency-lbl">Pending Valuation</div>
+                            </div>
+                            <div class="green-details">
+                                <div class="green-row">
+                                    <span class="label">Carbon Footprint:</span>
+                                    <span class="val text-gold" id="co2-footprint-val">0 kg CO₂/yr</span>
+                                </div>
+                                <div class="green-row">
+                                    <span class="label">Sustainability Score:</span>
+                                    <span class="val" id="sustain-score-val">0/100</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Home Improvement Suggestions -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-hammer"></i> AI Home Improvement Suggestions</h3>
+                            <p>Renovations estimated to increase property resale value</p>
+                        </div>
+                        <div class="improvements-list" id="renovation-list">
+                            <div class="bullet-item"><i class="fa-solid fa-arrow-right text-gold"></i> Install solar panels to reduce emissions and add ₹1.8L value.</div>
+                            <div class="bullet-item"><i class="fa-solid fa-arrow-right text-gold"></i> Modernize kitchen/bathrooms to add ₹2.5L value.</div>
+                            <div class="bullet-item"><i class="fa-solid fa-arrow-right text-gold"></i> Use LED smart lighting and smart meters to boost energy efficiency.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 8: AI CHATBOT ADVISOR -->
+            <section class="tab-content hidden" id="chatbot-tab">
+                <div class="card chatbot-card">
+                    <div class="card-header chat-header">
+                        <h3><i class="fa-solid fa-robot"></i> AI Real Estate Chatbot</h3>
+                        <p>Ask questions about your selected property's valuation and scores</p>
+                    </div>
+                    
+                    <div class="chat-history" id="chat-history-box">
+                        <div class="chat-bubble system">
+                            <p>Hello! I am your AI Real Estate Advisor. Run a valuation on the Valuation Hub first, then ask me anything about the property! e.g., "Why is the price high?" or "Is this a good investment?"</p>
+                        </div>
+                    </div>
+
+                    <form id="chat-form" class="chat-input-area">
+                        <input type="text" id="chat-input" placeholder="Type your question here (e.g., 'Is this location safe?')..." autocomplete="off" disabled>
+                        <button type="submit" id="chat-send-btn" class="btn btn-primary" disabled><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- TAB 9: MY PORTFOLIO -->
+            <section class="tab-content hidden" id="portfolio-tab">
+                <div class="dashboard-grid-1-2">
+                    <!-- History list -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-clock-rotate-left"></i> Prediction History</h3>
+                            <p>Your last 10 valuation runs</p>
+                        </div>
+                        <div class="history-list" id="portfolio-history-list">
+                            <p class="text-secondary small">No prediction history yet.</p>
+                        </div>
+                    </div>
+
+                    <!-- Saved properties -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-bookmark"></i> Saved Properties</h3>
+                            <p>Favorite listings saved in your portfolio database</p>
+                        </div>
+                        <div class="saved-grid" id="portfolio-saved-list">
+                            <p class="text-secondary small">No properties saved yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Leaflet Map JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+    "best_model": "LinearRegression",
+    "r2_score": 0.7927041734872327,
+    "model_scores": {
+        "LinearRegression": 0.7927041734872327,
+        "Lasso": 0.7637071701939391,
+        "RandomForest": 0.7053049695762623
+    },
+    "total_samples": 10148
+}
